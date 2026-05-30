@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container mt-5">
+
+        <h2>Edit Student</h2>
+
+        <form method="POST">
+
+            <label class="form-label">Student Name</label>
+            <input type="text" name="name" value="{{ student[1] }}" class="form-control mb-3">
+
+            <label class="form-label">Email</label>
+            <input type="email" name="email" value="{{ student[2] }}" class="form-control mb-3">
+
+            <label class="form-label">Enter Phone Number</label>
+
+            <div class="input-group mb-3">
+
+                <select class="form-select" name="country_code" style="max-width: 120px;">
+                    <option value="+91" selected>🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+966">🇸🇦 +966</option>
+                </select>
+
+                <input type="text" name="phone" value="{{ student[3] }}" class="form-control" maxlength="10"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="Enter Mobile Number"
+                    required>
+
+            </div>
+
+            <label class="form-label">Course</label>
+            <select name="course" class="form-control mb-3" required>
+                <option value="">Select Course</option>
+
+                <option value="Diploma" {% if student[4]=='Diploma' %}selected{% endif %}>Diploma</option>
+
+                <option value="B.Tech" {% if student[4]=='B.Tech' %}selected{% endif %}>B.Tech</option>
+
+                <option value="B.E" {% if student[4]=='B.E' %}selected{% endif %}>B.E</option>
+
+                <option value="M.Tech" {% if student[4]=='M.Tech' %}selected{% endif %}>M.Tech</option>
+
+                <option value="BCA" {% if student[4]=='BCA' %}selected{% endif %}>BCA</option>
+
+                <option value="MCA" {% if student[4]=='MCA' %}selected{% endif %}>MCA</option>
+            </select>
+
+            <label class="form-label">Branch</label>
+            <select name="branch" class="form-control mb-3" required>
+                <option value="">Select Branch</option>
+                <option value="Computer Science Engineering (CSE)" {% if
+                    student[7]=='Computer Science Engineering (CSE)' %}selected{% endif %}>
+                    Computer Science Engineering (CSE)
+                </option>
+                <option value="Information Technology (IT)" {% if student[7]=='Information Technology (IT)' %}selected{%
+                    endif %}>
+                    Information Technology (IT)
+                </option>
+                <option value="Artificial Intelligence (AI)" {% if student[7]=='Artificial Intelligence (AI)'
+                    %}selected{% endif %}>
+                    Artificial Intelligence (AI)
+                </option>
+                <option value="AI & Data Science (AIDS)" {% if student[7]=='AI & Data Science (AIDS)' %}selected{% endif
+                    %}>
+                    AI & Data Science (AIDS)
+                </option>
+                <option value="Cyber Security" {% if student[7]=='Cyber Security' %}selected{% endif %}>
+                    Cyber Security
+                </option>
+                <option value="Mechanical Engineering" {% if student[7]=='Mechanical Engineering' %}selected{% endif %}>
+                    Mechanical Engineering
+                </option>
+                <option value="Civil Engineering" {% if student[7]=='Civil Engineering' %}selected{% endif %}>
+                    Civil Engineering
+                </option>
+                <option value="Electrical Engineering" {% if student[7]=='Electrical Engineering' %}selected{% endif %}>
+                    Electrical Engineering
+                </option>
+                <option value="Electronics Engineering" {% if student[7]=='Electronics Engineering' %}selected{% endif
+                    %}>
+                    Electronics Engineering
+                </option>
+                <option value="Electronics & Telecommunication (ENTC)" {% if
+                    student[7]=='Electronics & Telecommunication (ENTC)' %}selected{% endif %}>
+                    Electronics & Telecommunication (ENTC)
+                </option>
+            </select>
+
+            <select name="class_name" class="form-control mb-3">
+                <option value="">Select Class</option>
+                <option value="FY" {% if student[8]=='FY' %}selected{% endif %}>
+                    FY (First Year)
+                </option>
+                <option value="SY" {% if student[8]=='SY' %}selected{% endif %}>
+                    SY (Second Year)
+                </option>
+                <option value="TY" {% if student[8]=='TY' %}selected{% endif %}>
+                    TY (Third Year)
+                </option>
+                <option value="Final Year" {% if student[8]=='Final Year' %}selected{% endif %}>
+                    Final Year
+                </option>
+            </select>
+
+            <label class="form-label">Current Paid Fee</label>
+            <input type="number" name="paid_fee" value="{{ student[5] }}" class="form-control mb-3" readonly>
+
+            <label class="form-label">Current Pending Fee</label>
+            <input type="number" value="{{ student[6] }}" class="form-control mb-3" readonly>
+
+            <label class="form-label">Add New Fee Payment</label>
+            <input type="number" name="extra_fee" class="form-control mb-3" min="0" max="75000"
+                placeholder="Enter New Fee Payment">
+
+            <button type="submit" class="btn btn-primary">
+                Update Student
+            </button>
+
+            <a href="/dashboard" class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
